@@ -901,7 +901,7 @@ document.addEventListener("DOMContentLoaded", function () {
         uploadStatus.textContent = "The thumbnail field is for external social-media/video links. Add an external link or remove the thumbnail.";
         return;
       }
-      if (thumbnailFile && thumbnailFile.size && thumbnailFile.size > 1024 * 1024) {
+      if (thumbnailFile && thumbnailFile.size && thumbnailFile.size > 1 * 1024 * 1024) {
         uploadStatus.classList.add("error");
         uploadStatus.textContent = "Thumbnail images must be 1 MB or smaller.";
         return;
