@@ -101,6 +101,41 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
   if (deniedBack) deniedBack.addEventListener("click", showRoleScreen);
+    // Administrator logout
+  const logoutButton = document.getElementById("mog-admin-logout");
+
+  if (logoutButton) {
+    logoutButton.addEventListener("click", async function () {
+      logoutButton.disabled = true;
+      logoutButton.textContent = "LOGGING OUT...";
+
+      try {
+        const response = await fetch("/api/logout", {
+          method: "POST",
+          credentials: "same-origin",
+          cache: "no-store"
+        });
+
+        const result = await response.json().catch(function () {
+          return {};
+        });
+
+        if (!response.ok) {
+          throw new Error(result.message || "Logout failed.");
+        }
+
+        // Reload the website so the expired session is checked again.
+        window.location.reload();
+
+      } catch (error) {
+        console.error("MOG MEDIAZ logout error:", error);
+        alert(error.message || "Unable to log out. Please try again.");
+
+        logoutButton.disabled = false;
+        logoutButton.textContent = "Log out";
+      }
+    });
+  }
 
   // Remove legacy Google/OTP auth query parameters left by older deployments.
   const legacyAuthResult = new URLSearchParams(window.location.search).get("auth");
